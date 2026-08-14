@@ -149,16 +149,6 @@ If you are showcasing this project for **Applied Scientist** or **Machine Learni
 
 ---
 
-## 📜 References
-
-1. Zhou, G., et al. (2018). *Deep Interest Network for Click-Through Rate Prediction*. KDD '18.
-2. Zhou, G., et al. (2019). *Deep Interest Evolution Network for Click-Through Rate Prediction*. AAAI '19.
-3. Ma, X., et al. (2018). *Entire Space Multi-Task Model: An Effective Approach for Estimating Post-Click Conversion Rate*. SIGIR '18.
-4. Ma, J., et al. (2018). *Modeling Task Relationships in Multi-Task Learning with Multi-gate Mixture-of-Experts*. KDD '18.
-5. Tang, H., et al. (2020). *Progressive Layered Extraction (PLE): A Novel Multi-Task Learning Model for Personalized Recommendations*. RecSys '20.
-6. Pi, Q., et al. (2020). *Search-based Interest Model: An Industry Practice for Supporting Ultra-Long Behavior Sequence in CTR Prediction*. KDD '20.
-7. Chen, J., et al. (2021). *End-to-End Target-Conditioned Long Behavior Sequence Modeling for Click-Through Rate Prediction*. arXiv:2108.04468.
-
 ---
 
 ## 📄 License
