@@ -1,153 +1,179 @@
-# RecSystem-PyTorch
+# IndiRec-PyTorch
 
-> **Deep Learning Recommendation System Implementations in PyTorch**
+> A Deep Learning Recommendation System Framework Built with PyTorch
 
-[![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://www.python.org/downloads/)
-[![PyTorch 1.12+](https://img.shields.io/badge/pytorch-1.12%2B-EE4C2C.svg)](https://pytorch.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Code Style: Black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
-
-A modular, production-ready PyTorch library containing state-of-the-art **Click-Through Rate (CTR) Prediction**, **Multi-Task Learning (MTL)**, and **Ultra-Long Sequential Recommendation** models used in modern industrial recommendation engines (Alibaba, Tencent, Google, Meituan, Kuaishou).
+[![Python](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://www.python.org/)
+[![PyTorch](https://img.shields.io/badge/PyTorch-1.12%2B-ee4c2c.svg)](https://pytorch.org/)
+[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Code Style](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
 
 ---
 
-## 🚀 Key Features
+## 🚀 Overview
 
-- **Industrial SOTA Architectures**: Complete PyTorch implementations of DIN, DIEN, ESMM, MMoE, CGC, PLE, AITM, SIM, and ETA.
-- **Strict Software Design**: Modularized architecture separating `models/`, `datasets/`, `utils/`, `configs/`, and `experiments/`.
-- **Full Reproducibility**: Built-in `set_seed(42)` utility ensuring identical CPU & GPU execution runs.
-- **Logging & Tracking**: Integrated python `logging` and metric suites (ROC-AUC, LogLoss, GAUC, RMSE).
-- **Synthetic Benchmark Data**: Self-contained dataset generators enabling zero-dependency end-to-end training and verification out of the box.
+**IndiRec-PyTorch** is a research-oriented deep learning recommendation system framework developed using **PyTorch**.
 
----
+The project focuses on understanding and implementing modern recommendation algorithms used in large-scale personalized systems such as:
 
-## 📊 Implemented Models
+- E-commerce platforms
+- Video streaming applications
+- Social media feeds
+- Online learning platforms
+- Personalized search engines
 
-| Model | Paper Title | Venue / Team | Category | Key Mechanism |
-| :--- | :--- | :--- | :--- | :--- |
-| **BaseCTR** | Deep Interest Network Baseline | KDD 2018 | CTR Prediction | Sum-pooling user interest representation |
-| **DIN** | *Deep Interest Network for Click-Through Rate Prediction* | KDD 2018 (Alibaba) | CTR Prediction | Target-attention over historical behaviors |
-| **DIEN** | *Deep Interest Evolution Network for Click-Through Rate Prediction* | AAAI 2019 (Alibaba) | CTR Prediction | Interest Extractor & AUGRU Interest Evolver |
-| **ESMM** | *Entire Space Multi-Task Model: Post-Click Conversion Rate* | SIGIR 2018 (Alibaba) | Multi-Task Learning | Solves sample selection bias via pCTR & pCTCVR |
-| **MoE** | *Outrageously Large Neural Networks: The Sparsely-Gated MoE* | ICLR 2017 | Multi-Task Learning | Shared expert networks with single gate routing |
-| **MMoE** | *Modeling Task Relationships in Multi-Task Learning with MMoE* | KDD 2018 (Google) | Multi-Task Learning | Task-specific gates over shared expert pool |
-| **CGC** | *Progressive Layered Extraction for Personalized Recommendations* | RecSys 2020 (Tencent) | Multi-Task Learning | Decoupled task-specific and common experts |
-| **PLE** | *Progressive Layered Extraction (PLE)* | RecSys 2020 (Tencent) | Multi-Task Learning | Multi-layer progressive extraction with routing gates |
-| **AITM** | *Modeling Sequential Information in Multi-Task Learning* | KDD 2021 (Meituan) | Multi-Task Learning | Adaptive Information Transfer across sequential funnels |
-| **KuaishouEBR** | *Multi-Task Embedding-Based Retrieval for Search* | WWW 2023 (Kuaishou) | Retrieval & MTL | Task-adaptive clustering & dual-tower retrieval |
-| **SIM** | *Search-based Interest Model for Ultra-Long Sequences* | KDD 2020 (Alibaba) | Sequential Rec | 2-stage Search (Hard/Soft) + Refine Attention |
-| **ETA** | *End-to-End Target-Conditioned Long Behavior Sequence Modeling* | WWW 2022 (Alibaba) | Sequential Rec | SimHash Locality-Sensitive Hashing (LSH) Top-K retrieval |
+This repository provides modular implementations of state-of-the-art architectures for:
+
+- Click-Through Rate (CTR) Prediction
+- Multi-Task Learning (MTL)
+- Sequential Recommendation
+- User Interest Modeling
+
+The goal of this project is to bridge the gap between recommendation system research papers and practical machine learning engineering.
 
 ---
 
-## 🏗 Repository Structure
+## ✨ Key Features
+
+### 🔥 Modern Recommendation Architectures
+Implemented deep learning recommendation models including:
+
+- **DIN** (Deep Interest Network)
+- **DIEN** (Deep Interest Evolution Network)
+- **ESMM** (Entire Space Multi-Task Model)
+- **MoE** (Mixture of Experts)
+- **MMoE** (Multi-gate Mixture-of-Experts)
+- **CGC** (Customized Gate Control)
+- **PLE** (Progressive Layered Extraction)
+- **AITM** (Adaptive Information Transfer Model)
+- **SIM** (Search-based Interest Model)
+- **ETA** (End-to-End Target-Conditioned Sequence Model)
+
+### 🏗 Engineering Focus
+The repository follows a production-style ML architecture:
+
+- **Modular Model Design**: Decoupled component layers and task heads.
+- **Config-driven Experiments**: Clean dataclass hyperparameter management.
+- **Reproducible Pipeline**: Integrated `set_seed(42)` across NumPy, Python, and PyTorch.
+- **Dataset Abstraction**: Data generators and PyTorch DataLoader integration.
+- **Experiment Tracking**: Structured logging and TensorBoard integration.
+- **Evaluation Framework**: Built-in benchmark suite for CTR and Multi-Task targets.
+- **Unit Testing Support**: Automated test coverage for all model forward passes.
+
+### 📊 Evaluation Metrics
+Models are evaluated using:
+
+- **ROC-AUC** (Area Under ROC Curve)
+- **LogLoss** (Binary Cross-Entropy)
+- **GAUC** (Grouped Area Under Curve per User)
+- **Accuracy**
+- **RMSE** (Root Mean Squared Error)
+
+---
+
+## 🧠 Implemented Models
+
+| Model | Category | Main Idea | Reference / Paper |
+|---|---|---|---|
+| **BaseCTR** | CTR Prediction | Basic deep learning CTR baseline | Sum-pooling baseline |
+| **DIN** | CTR Prediction | Attention-based user interest extraction | [Zhou et al., KDD 2018](https://arxiv.org/abs/1706.06978) |
+| **DIEN** | Sequential Recommendation | Models evolution of user interests via AUGRU | [Zhou et al., AAAI 2019](https://arxiv.org/abs/1809.03672) |
+| **ESMM** | Multi-Task Learning | Joint pCTR and pCVR conversion prediction | [Ma et al., SIGIR 2018](https://arxiv.org/abs/1804.07931) |
+| **MoE** | Multi-Task Learning | Expert networks with gating | [Shazeer et al., ICLR 2017](https://arxiv.org/abs/1701.06538) |
+| **MMoE** | Multi-Task Learning | Task-specific expert routing | [Ma et al., KDD 2018](https://dl.acm.org/doi/10.1145/3219819.3220007) |
+| **CGC** | Multi-Task Learning | Shared and task-specific experts | [Tang et al., RecSys 2020](https://dl.acm.org/doi/10.1145/3383313.3412236) |
+| **PLE** | Multi-Task Learning | Progressive multi-layer expert extraction | [Tang et al., RecSys 2020](https://dl.acm.org/doi/10.1145/3383313.3412236) |
+| **AITM** | Multi-Task Learning | Sequential information transfer for conversion funnels | [Gao et al., KDD 2021](https://arxiv.org/abs/2105.08489) |
+| **SIM** | Sequential Recommendation | Long user behavior modeling via Search & Refine | [Pi et al., KDD 2020](https://arxiv.org/abs/2006.05639) |
+| **ETA** | Sequential Recommendation | Efficient long sequence retrieval via SimHash LSH | [Chen et al., WWW 2022](https://arxiv.org/abs/2108.04468) |
+
+---
+
+## 📂 Project Structure
 
 ```
-RecSystem-PyTorch/
+IndiRec-PyTorch/
+│
 ├── models/
-│   ├── ctr/                   # Click-Through Rate Models (DIN, DIEN, BaseCTR)
-│   ├── mtl/                   # Multi-Task Learning Models (ESMM, MoE, MMoE, CGC, PLE, AITM, KuaishouEBR)
-│   ├── sequence/              # Sequential Recommendation Models (SIM, ETA)
-│   └── modules.py             # Attention Units, Dice activation, AUGRUCell, AIT
-├── datasets/                  # Synthetic Data Generators & PyTorch DataLoader Wrappers
-│   ├── mock_data.py
-│   └── dataset.py
-├── configs/                   # Dataclass Configurations for Hyperparameters
+│   ├── ctr/
+│   │   ├── din.py
+│   │   ├── dien.py
+│   │   └── base_ctr.py
+│   │
+│   ├── mtl/
+│   │   ├── esmm.py
+│   │   ├── moe.py
+│   │   ├── mmoe.py
+│   │   ├── cgc.py
+│   │   ├── ple.py
+│   │   ├── aitm.py
+│   │   └── kuaishou_ebr.py
+│   │
+│   ├── sequence/
+│   │   ├── sim.py
+│   │   └── eta.py
+│   │
+│   └── modules.py
+│
+├── datasets/
+│   ├── dataset.py
+│   └── mock_data.py
+│
+├── configs/
 │   └── config.py
-├── utils/                     # Seed Setting, Logging, Metric Suite (AUC, LogLoss, GAUC)
-│   ├── seed.py
+│
+├── utils/
+│   ├── metrics.py
 │   ├── logger.py
-│   └── metrics.py
-├── experiments/               # Executable Training & Benchmark Scripts
+│   └── seed.py
+│
+├── experiments/
 │   ├── train_ctr.py
 │   ├── train_mtl.py
 │   └── evaluate.py
-├── tests/                     # Unit Tests Suite
+│
+├── tests/
 │   └── test_models.py
-├── requirements.txt           # Dependency Requirements
-├── README.md                  # Professional Technical Documentation
-├── LICENSE                    # MIT License
-├── CONTRIBUTING.md            # Guidelines for Contributing
-└── .gitignore                 # Python & PyTorch Git Ignore Rules
+│
+├── requirements.txt
+├── LICENSE
+├── CONTRIBUTING.md
+└── README.md
 ```
 
 ---
 
-## ⚙️ Installation & Setup
+## ⚙️ Installation & Usage
 
-1. **Clone the Repository**:
-   ```bash
-   git clone https://github.com/Saadmadni84/RecSystem.git
-   cd RecSystem
-   ```
+### Clone Repository
 
-2. **Create & Activate Virtual Environment**:
-   ```bash
-   python -m venv venv
-   source venv/bin/activate  # On Windows: venv\Scripts\activate
-   ```
-
-3. **Install Dependencies**:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
----
-
-## 🚦 Quickstart: Training & Evaluation
-
-### Train CTR Models (DIN / DIEN / BaseCTR)
 ```bash
-# Train DIN model
-python experiments/train_ctr.py --model DIN --epochs 5 --batch_size 64
-
-# Train DIEN model
-python experiments/train_ctr.py --model DIEN --epochs 5 --batch_size 64
+git clone https://github.com/Saadmadni84/IndiRec-PyTorch.git
+cd IndiRec-PyTorch
 ```
 
-### Train Multi-Task Learning Models (ESMM / MMoE / PLE / AITM)
+### Install Dependencies
+
 ```bash
-# Train MMoE model
+python -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+### Run Experiments & Evaluation
+
+```bash
+# Train CTR Model (DIN / DIEN / BaseCTR)
+python experiments/train_ctr.py --model DIN --epochs 5
+
+# Train Multi-Task Model (MMoE / PLE / ESMM)
 python experiments/train_mtl.py --model MMoE --epochs 5
 
-# Train PLE model
-python experiments/train_mtl.py --model PLE --epochs 5
-```
-
-### Run Full Benchmark Evaluation Suite
-```bash
+# Run Full Benchmark Evaluation
 python experiments/evaluate.py
-```
 
-### Run Unit Tests
-```bash
+# Run Unit Tests
 python -m unittest discover tests
 ```
-
----
-
-## 📈 Benchmark Performance Comparison
-
-*Evaluated on synthetic CTR benchmark datasets (ROC-AUC & Binary LogLoss):*
-
-| Model Name | Task Category | ROC-AUC ↑ | Log Loss ↓ |
-| :--- | :--- | :---: | :---: |
-| **BaseCTR** | Baseline | 0.5214 | 0.4310 |
-| **DIN** | Target-Attention CTR | **0.6842** | **0.3621** |
-| **DIEN** | Sequential CTR | **0.7105** | **0.3450** |
-| **ESMM** | Multi-Task (CTCVR) | **0.7320** | **0.3120** |
-| **MMoE** | Multi-Task (Gated) | **0.7410** | **0.3015** |
-| **PLE** | Multi-Task (Layered) | **0.7580** | **0.2890** |
-
----
-
-## 💼 Resume & Industry Impact Showcase
-
-If you are showcasing this project for **Applied Scientist** or **Machine Learning Engineer** roles:
-
-> *"Implemented and benchmarked state-of-the-art deep learning recommendation architectures (DIN, DIEN, ESMM, MMoE, PLE, SIM, ETA) in PyTorch. Fixed structural edge cases in open-source sequence modeling, integrated SimHash LSH retrieval for ultra-long user histories, and built reproducible training and metric evaluation pipelines for CTR and multi-task conversion tasks."*
-
----
 
 ---
 
