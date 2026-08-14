@@ -70,22 +70,25 @@ Models are evaluated using:
 
 ---
 
-## 🧠 Implemented Models
+## 📚 Implemented Recommendation Architectures
 
-| Model | Category | Main Idea | Reference / Paper |
+| Model | Category | Main Idea | Research Reference |
 |---|---|---|---|
-| **BaseCTR** | CTR Prediction | Basic deep learning CTR baseline | Sum-pooling baseline |
-| **DIN** | CTR Prediction | Attention-based user interest extraction | [Zhou et al., KDD 2018](https://arxiv.org/abs/1706.06978) |
-| **DIEN** | Sequential Recommendation | Models evolution of user interests via AUGRU | [Zhou et al., AAAI 2019](https://arxiv.org/abs/1809.03672) |
-| **ESMM** | Multi-Task Learning | Joint pCTR and pCVR conversion prediction | [Ma et al., SIGIR 2018](https://arxiv.org/abs/1804.07931) |
-| **MoE** | Multi-Task Learning | Expert networks with gating | [Shazeer et al., ICLR 2017](https://arxiv.org/abs/1701.06538) |
-| **MMoE** | Multi-Task Learning | Task-specific expert routing | [Ma et al., KDD 2018](https://dl.acm.org/doi/10.1145/3219819.3220007) |
-| **CGC** | Multi-Task Learning | Shared and task-specific experts | [Tang et al., RecSys 2020](https://dl.acm.org/doi/10.1145/3383313.3412236) |
-| **PLE** | Multi-Task Learning | Progressive multi-layer expert extraction | [Tang et al., RecSys 2020](https://dl.acm.org/doi/10.1145/3383313.3412236) |
-| **AITM** | Multi-Task Learning | Sequential information transfer for conversion funnels | [Gao et al., KDD 2021](https://arxiv.org/abs/2105.08489) |
-| **SIM** | Sequential Recommendation | Long user behavior modeling via Search & Refine | [Pi et al., KDD 2020](https://arxiv.org/abs/2006.05639) |
-| **ETA** | Sequential Recommendation | Efficient long sequence retrieval via SimHash LSH | [Chen et al., WWW 2022](https://arxiv.org/abs/2108.04468) |
-
+| **BaseCTR** | CTR Prediction | Neural baseline for user-item interaction prediction | Deep Learning CTR Baseline |
+| **Wide & Deep** | CTR Prediction | Combines memorization and generalization for recommendations | Google Research |
+| **DeepFM** | CTR Prediction | Learns low and high-order feature interactions using FM + Deep Networks | IJCAI 2017 |
+| **DCN** | CTR Prediction | Explicit feature crossing with deep neural learning | Google Research |
+| **DIN** | CTR Prediction | Attention-based user interest extraction from historical behavior | KDD 2018 |
+| **DIEN** | Sequential Recommendation | Models evolution of user interests over time | AAAI 2019 |
+| **GRU4Rec** | Sequential Recommendation | RNN-based session recommendation model | ICLR 2016 |
+| **SASRec** | Sequential Recommendation | Transformer-based sequential recommendation using self-attention | ICDM 2018 |
+| **BERT4Rec** | Sequential Recommendation | Bidirectional Transformer architecture for recommendation | CIKM 2019 |
+| **ESMM** | Multi-Task Learning | Joint CTR and conversion prediction framework | SIGIR 2018 |
+| **MMoE** | Multi-Task Learning | Task-specific expert routing for multiple objectives | KDD 2018 |
+| **PLE** | Multi-Task Learning | Progressive extraction of shared and task-specific knowledge | RecSys 2020 |
+| **S3-Rec** | Self-Supervised Recommendation | Self-supervised learning for sequential user behavior modeling | CIKM 2020 |
+| **SIM** | Long Sequence Recommendation | Efficient modeling of long user behavior history | KDD 2020 |
+| **ETA** | Long Sequence Recommendation | Efficient retrieval from ultra-long behavior sequences | WWW 2022 |
 ---
 
 ## 📂 Project Structure
