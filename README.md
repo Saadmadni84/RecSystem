@@ -168,6 +168,9 @@ pip install -r requirements.txt
 # Train CTR Model (DIN / DIEN / BaseCTR)
 python experiments/train_ctr.py --model DIN --epochs 5
 
+# Embedding-dimension ablation (DIN)
+python experiments/train_ctr.py --model DIN --epochs 5 --embedding_dim 16
+
 # Train Multi-Task Model (MMoE / PLE / ESMM)
 python experiments/train_mtl.py --model MMoE --epochs 5
 
@@ -177,6 +180,14 @@ python experiments/evaluate.py
 # Run Unit Tests
 python -m unittest discover tests
 ```
+
+Measured CTR results (seed 42, 5 epochs) are in [`experiments/RESULTS.md`](experiments/RESULTS.md):
+
+| Model | Val ROC-AUC | Val LogLoss |
+|---|---|---|
+| BaseCTR | 0.7678 | 0.5768 |
+| **DIN** | **0.8052** | **0.5467** |
+| DIEN | 0.6342 | 0.7078 |
 
 ---
 

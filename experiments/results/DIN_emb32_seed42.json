@@ -1,0 +1,45 @@
+{
+  "model": "DIN",
+  "embedding_dim": 32,
+  "hidden_dim": 64,
+  "epochs": 5,
+  "batch_size": 64,
+  "learning_rate": 0.001,
+  "seed": 42,
+  "final_val_auc": 0.8052461799660441,
+  "final_val_logloss": 0.5467355847358704,
+  "best_val_auc": 0.8052461799660441,
+  "best_val_logloss": 0.5467355847358704,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.6732981242239475,
+      "val_logloss": 0.6477029323577881,
+      "val_auc": 0.6465365025466893
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.5750370379537344,
+      "val_logloss": 0.5829735398292542,
+      "val_auc": 0.7660271646859085
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.4717502687126398,
+      "val_logloss": 0.5386812686920166,
+      "val_auc": 0.7972325976230901
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.42537576612085104,
+      "val_logloss": 0.5426485538482666,
+      "val_auc": 0.8022241086587435
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.38340650498867035,
+      "val_logloss": 0.5467355847358704,
+      "val_auc": 0.8052461799660441
+    }
+  ]
+}

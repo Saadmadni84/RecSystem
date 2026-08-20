@@ -51,6 +51,7 @@ class DIN(nn.Module):
         item: torch.Tensor,
         cate: torch.Tensor,
         mask: torch.Tensor = None,
+        hist_cates: torch.Tensor = None,
     ) -> torch.Tensor:
         """Forward pass of DIN model.
 
@@ -60,6 +61,7 @@ class DIN(nn.Module):
             item: Candidate item ID tensor of shape (batch_size,).
             cate: Candidate category ID tensor of shape (batch_size,).
             mask: Optional sequence mask tensor of shape (batch_size, seq_len).
+            hist_cates: Optional history categories (batch_size, seq_len).
 
         Returns:
             Predicted CTR probability tensor of shape (batch_size, 1).
@@ -69,10 +71,14 @@ class DIN(nn.Module):
         cate_e = self.c_emb(cate)
 
         hist_e = self.i_emb(hist_items)  # (batch_size, seq_len, emb_dim)
+        target_e = item_e
+        if hist_cates is not None:
+            hist_e = hist_e + self.c_emb(hist_cates)
+            target_e = item_e + cate_e
         batch_size, seq_len, emb_dim = hist_e.shape
 
         # Expand target item for attention score computation across sequence length
-        target_expanded = item_e.unsqueeze(1).expand(-1, seq_len, -1)
+        target_expanded = target_e.unsqueeze(1).expand(-1, seq_len, -1)
         
         # Flatten for batch processing through Attention Unit
         hist_flat = hist_e.reshape(-1, emb_dim)

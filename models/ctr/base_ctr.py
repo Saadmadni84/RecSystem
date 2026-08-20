@@ -45,6 +45,7 @@ class BaseCTR(nn.Module):
         hist_items: torch.Tensor,
         item: torch.Tensor,
         cate: torch.Tensor,
+        hist_cates: torch.Tensor = None,
     ) -> torch.Tensor:
         """Forward pass for Base CTR model.
 
@@ -53,6 +54,7 @@ class BaseCTR(nn.Module):
             hist_items: History items tensor of shape (batch_size, seq_len)
             item: Candidate target item tensor of shape (batch_size,)
             cate: Candidate category tensor of shape (batch_size,)
+            hist_cates: Optional history categories (batch_size, seq_len).
 
         Returns:
             Predicted CTR probability tensor of shape (batch_size, 1).
@@ -62,6 +64,8 @@ class BaseCTR(nn.Module):
         cate_e = self.c_emb(cate)
 
         hist_e = self.i_emb(hist_items)  # (batch_size, seq_len, emb_dim)
+        if hist_cates is not None:
+            hist_e = hist_e + self.c_emb(hist_cates)
         user_interest = torch.sum(hist_e, dim=1)  # Sum pooling (batch_size, emb_dim)
 
         concat_features = torch.cat(

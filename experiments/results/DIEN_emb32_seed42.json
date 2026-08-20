@@ -1,0 +1,45 @@
+{
+  "model": "DIEN",
+  "embedding_dim": 32,
+  "hidden_dim": 64,
+  "epochs": 5,
+  "batch_size": 64,
+  "learning_rate": 0.001,
+  "seed": 42,
+  "final_val_auc": 0.6342275042444822,
+  "final_val_logloss": 0.707817792892456,
+  "best_val_auc": 0.6342275042444822,
+  "best_val_logloss": 0.707817792892456,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.6740729231387377,
+      "val_logloss": 0.6645439267158508,
+      "val_auc": 0.5150764006791172
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.6537633389234543,
+      "val_logloss": 0.6626681089401245,
+      "val_auc": 0.5381494057724957
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.6173481736332178,
+      "val_logloss": 0.6551337838172913,
+      "val_auc": 0.5956706281833616
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.5711303185671568,
+      "val_logloss": 0.7020004987716675,
+      "val_auc": 0.6006451612903226
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.5149300312623382,
+      "val_logloss": 0.707817792892456,
+      "val_auc": 0.6342275042444822
+    }
+  ]
+}

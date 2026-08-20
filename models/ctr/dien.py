@@ -100,6 +100,14 @@ class DIEN(nn.Module):
 
         self.interest_extractor = InterestExtractor(self.feature_dim, hidden_dim)
         self.interest_evolver = InterestEvolver(hidden_dim, hidden_dim)
+        # Target item+cate features are 2 * embedding_dim; AUGRU attention
+        # operates in hidden_dim. Project when the two widths differ so
+        # embedding_dim is a free hyperparameter (defaults still match:
+        # embedding_dim=32 -> feature_dim=64 == hidden_dim).
+        if self.feature_dim != hidden_dim:
+            self.target_proj = nn.Linear(self.feature_dim, hidden_dim)
+        else:
+            self.target_proj = nn.Identity()
 
         self.mlp = nn.Sequential(
             nn.Linear(embedding_dim + self.feature_dim + hidden_dim, 80),
