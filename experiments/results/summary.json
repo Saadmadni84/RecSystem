@@ -1,0 +1,24 @@
+{
+  "protocol": {
+    "train_samples": 2000,
+    "val_samples": 500,
+    "batch_size": 64,
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "weight_decay": 1e-5,
+    "epochs": 5,
+    "seed": 42,
+    "default_embedding_dim": 32
+  },
+  "architecture": [
+    {"model": "BaseCTR", "embedding_dim": 32, "val_auc": 0.7678, "val_logloss": 0.5768},
+    {"model": "DIN", "embedding_dim": 32, "val_auc": 0.8052, "val_logloss": 0.5467},
+    {"model": "DIEN", "embedding_dim": 32, "val_auc": 0.6342, "val_logloss": 0.7078}
+  ],
+  "embedding_dim_din": [
+    {"embedding_dim": 16, "val_auc": 0.8193, "val_logloss": 0.5103, "best_val_auc": 0.8233},
+    {"embedding_dim": 32, "val_auc": 0.8052, "val_logloss": 0.5467, "best_val_auc": 0.8052},
+    {"embedding_dim": 64, "val_auc": 0.8080, "val_logloss": 0.5724, "best_val_auc": 0.8199},
+    {"embedding_dim": 128, "val_auc": 0.7795, "val_logloss": 0.7104, "best_val_auc": 0.7870}
+  ]
+}

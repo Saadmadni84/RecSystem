@@ -1,0 +1,45 @@
+{
+  "model": "BaseCTR",
+  "embedding_dim": 32,
+  "hidden_dim": 64,
+  "epochs": 5,
+  "batch_size": 64,
+  "learning_rate": 0.001,
+  "seed": 42,
+  "final_val_auc": 0.7677758913412565,
+  "final_val_logloss": 0.5768347382545471,
+  "best_val_auc": 0.7677758913412565,
+  "best_val_logloss": 0.5768347382545471,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.6565816961228848,
+      "val_logloss": 0.6273382902145386,
+      "val_auc": 0.6625297113752122
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.5611089672893286,
+      "val_logloss": 0.5859490036964417,
+      "val_auc": 0.7289473684210528
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.4947675159201026,
+      "val_logloss": 0.5764553546905518,
+      "val_auc": 0.748981324278438
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.4543386213481426,
+      "val_logloss": 0.5750771760940552,
+      "val_auc": 0.7624617996604415
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.41094700060784817,
+      "val_logloss": 0.5768347382545471,
+      "val_auc": 0.7677758913412565
+    }
+  ]
+}
